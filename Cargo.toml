@@ -1,0 +1,8 @@
+[package]
+name = "r3d-sdl"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bytemuck = "1.25.2"
+sdl2 = { version = "0.39.0", features = ["use-pkgconfig"] }
