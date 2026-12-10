@@ -35,7 +35,8 @@ fn render(video: &mut Display) -> () {
     video.clear_color_buffer(0xFF000000);
     
     //do all our fancy rendering here:
-    video.draw_rect(100, 200, 50, 200, 0xFF0000FF);
+    video.draw_grid(50, 0xFF0000FF);
+    video.draw_triangle(100, 200, 50, 250, 500, 550,0xFFFF00FF);
 }
 
 fn main() -> Result<(), String>  {

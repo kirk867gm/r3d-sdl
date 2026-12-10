@@ -1,7 +1,7 @@
-use sdl2::render::UpdateTextureError::PitchOverflows;
 use sdl2::video::{Window, WindowContext};
 use sdl2::render::{Canvas, TextureCreator, Texture};
 use sdl2::EventPump;
+
 
 pub struct Display {
     pub width: u32,
@@ -77,6 +77,41 @@ impl Display {
                 self.draw_pixel(current_x, current_y, color);
             }
         }
+    }
+
+    pub fn draw_grid(&mut self, grid_size: u32, color: u32) {
+        for x in 0..self.width {
+            for y in 0..self.height {
+                if x % grid_size == 0 || y % grid_size == 0 {
+                    self.draw_pixel(x, y, color);
+                }
+            }
+        }
+    }
+
+    pub fn draw_line(&mut self, x0: u32, y0: u32, x1: u32, y1: u32, color: u32) {
+        let delta_x: i32 = x1 as i32 - x0 as i32;
+        let delta_y: i32 = y1 as i32 - y0 as i32;
+
+        let longest_side_length = if delta_x.abs() > delta_y.abs() { delta_x.abs() } else { delta_y.abs() };
+
+        let x_inc: f32 = delta_x as f32 / longest_side_length as f32;
+        let y_inc: f32 = delta_y as f32 / longest_side_length as f32;
+
+        let mut current_x: f32 = x0 as f32;
+        let mut current_y: f32 = y0 as f32;
+
+        for _ in 0..=longest_side_length {
+            self.draw_pixel(current_x.round() as u32, current_y.round() as u32, color);
+            current_x += x_inc; 
+            current_y += y_inc;
+        }
+    }
+
+    pub fn draw_triangle(&mut self, x0: u32, y0: u32, x1: u32, y1: u32, x2: u32, y2: u32, color: u32) {
+        self.draw_line(x0, y0, x1, y1, color);
+        self.draw_line(x1, y1, x2, y2, color);
+        self.draw_line(x2, y2, x0, y0, color);
     }
 
 }
