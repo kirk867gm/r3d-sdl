@@ -69,6 +69,7 @@ impl Display {
         self.color_buffer[((self.width * y) + x) as usize] = color;
     }
 
+    #[allow(unused)]
     pub fn draw_rect(&mut self, x: u32, y: u32, width: u32, height: u32, color: u32) {
         for i in 0..width {
             for j in 0..height {
@@ -79,6 +80,7 @@ impl Display {
         }
     }
 
+    #[allow(unused)]
     pub fn draw_grid(&mut self, grid_size: u32, color: u32) {
         for x in 0..self.width {
             for y in 0..self.height {
