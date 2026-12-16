@@ -35,7 +35,8 @@ fn process_input(d: &mut Display) -> bool  {
 
 fn update(mesh: &mut Mesh, triangles_to_render: &mut Vec<Triangle>) -> () {
     
-    mesh.rotation.y += 0.005; 
+    //mesh.rotation.y += 0.01; 
+    mesh.rotation.x += 0.01;
 
     let fov_factor = 640.0; 
 
@@ -97,13 +98,14 @@ fn main() -> Result<(), String>  {
         .create_texture_streaming(PixelFormatEnum::ARGB8888, display.width, display.height)
         .map_err(|e| e.to_string())?;
 
-    let mut cube = Mesh::get_basic_cube();
+    //let mut mesh = Mesh::get_basic_cube();
+    let mut mesh = Mesh::load_obj_file("src/assets/f22.obj").map_err(|e| e.to_string())?;
     let mut triangles: Vec<Triangle> = Vec::new(); 
 
     let mut running: bool = true;
     while running {
         running = process_input(&mut display);
-        update(&mut cube, &mut triangles);
+        update(&mut mesh, &mut triangles);
         render(&mut display, &mut triangles);        
         display.render_color_buffer(&mut color_buffer_texture)?;
         display.clear_color_buffer(0xFF000000);
